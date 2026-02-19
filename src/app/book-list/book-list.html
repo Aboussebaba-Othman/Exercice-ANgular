@@ -1,0 +1,22 @@
+<h2>Book List</h2>
+
+<div class="search">
+   <label for="q">Search by title:</label>
+   <input id="q" type="text" [(ngModel)]="search" placeholder="Enter title" />
+   <button (click)="onSearch()" [disabled]="!search || !search.trim()">Rechercher</button>
+   <span class="char-count">Characters: {{ charCount }}</span>
+</div>
+
+<p>Total available books: <strong>{{ totalAvailable }}</strong></p>
+
+<div class="books">
+   <div class="book" *ngFor="let book of filteredBooks">
+      <h3>title: {{ book.title }}</h3>
+      <p>author: {{book.author}}</p>
+      <p>Category: {{ book.category }}</p>
+      <p>Year: {{ book.publishedYear }}</p>
+      <p>Rating: {{ book.rating ?? '—' }}</p>
+      <p>Status: <strong>{{ book.available ? 'Disponible' : 'Emprunté' }}</strong></p>
+      <button (click)="toggleAvailability(book)">Toggle disponibilité</button>
+   </div>
+</div>
